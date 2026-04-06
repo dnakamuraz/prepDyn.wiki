@@ -1,0 +1,1 @@
+![alt](https://github.com/dnakamuraz/prepDyn/blob/main/figures/banner.jpg)
