@@ -28,7 +28,7 @@ python src/prepDyn.py \
     --log T
 ```
 
-This process can continue until tree costs reported by POY/PhyG remain stationary. For instance, `partitioning_round 2` inserts pound signs in the 1- and 2-largest block(s) of contiguous invariants. 
+This process can continue until tree costs reported by POY/PhyG remain stationary or worse. For instance, `partitioning_round 2` inserts pound signs in the 1- and 2-largest block(s) of contiguous invariants. 
 
 ```
 python src/prepDyn.py \
