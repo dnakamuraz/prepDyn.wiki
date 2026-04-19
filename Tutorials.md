@@ -38,7 +38,7 @@ python src/prepDyn.py \
     --partitioning_round 2 \
     --log T
 ```
-After tree-alignment, if the tree cost from `partitioning_round 2` is higher than that from `partitioning_round 1`, the analysis can stop. Otherwise, the analysis can proceed with `partitioning_round 3` (and so on).
+After tree-alignment, if the tree cost from `partitioning_round 2` is higher than that from `partitioning_round 1`, the analysis should stop according to the successive partitioning rule. Otherwise, the analysis can proceed with `partitioning_round 3` (and so on).
 
 ```
 python src/prepDyn.py \
