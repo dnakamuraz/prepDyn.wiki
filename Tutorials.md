@@ -17,34 +17,34 @@ python src/prepDyn.py \
     --log T 
 ```
 
-We specified `paritioning_method None`, which means that partitioning was not performed. As a heuristic, we recommend testing the impact of adding pound signs to the tree optimality scores using a successive partitioning strategy. For instance, if you specify `partitioning_method conservative` and `partitioning_round 1`, the largest block(s) of contiguous invariants will be partitioned.
+We specified `paritioning_method None`, which means that partitioning was not performed. As a heuristic, we recommend testing the impact of adding pound signs to the tree optimality scores using a successive partitioning strategy. For instance, if you specify `partitioning_method equal` and `partitioning_round 1`, the sequences will be partitioned into 2 fragments (one pound sign column).
 
 ```
 python src/prepDyn.py \
     --input_file test_data/tutorial/ex1.2/ex1.2_input.fasta \
-    --output_file test_data/tutorial/ex1.2/ex1.2 \
-    --partitioning_method balanced \
+    --output_file test_data/tutorial/ex1.2e/ex1.2e \
+    --partitioning_method equal \
     --partitioning_round 1 \
     --log T
 ```
 
-This process can continue until tree costs reported by POY/PhyG remain stationary or worse. For instance, `partitioning_round 2` inserts pound signs in the 1- and 2-largest block(s) of contiguous invariants. 
+This process can continue until tree costs reported by POY/PhyG remain stationary or worse. For instance, `partitioning_round 2` divides sequences into three equal-length partitions.
 
 ```
 python src/prepDyn.py \
     --input_file test_data/tutorial/ex1.2/ex1.2_input.fasta \
-    --output_file test_data/tutorial/ex1.3/ex1.3 \
-    --partitioning_method balanced \
-    --partitioning_round 2 \
+    --output_file test_data/tutorial/ex1.3e/ex1.3e \
+    --partitioning_method equal \
+    --partitioning_round 3 \
     --log T
 ```
-After tree-alignment, if the tree cost from `partitioning_round 2` is higher than that from `partitioning_round 1`, the analysis should stop according to the successive partitioning rule. Otherwise, the analysis can proceed with `partitioning_round 3` (and so on).
+After tree-alignment, if the tree cost from `partitioning_round 2` is higher than that from `partitioning_round 1`, the analysis can stop according to the successive partitioning rule. Otherwise, the analysis can proceed with `partitioning_round 3` (and so on). Note that the successive partitioning rule is variable: the higher the number of successive rounds where tree costs do not improve, the more severe the test.
 
 ```
 python src/prepDyn.py \
     --input_file test_data/tutorial/ex1.2/ex1.2_input.fasta \
-    --output_file test_data/tutorial/ex1.4/ex1.4 \
-    --partitioning_method balanced \
+    --output_file test_data/tutorial/ex1.4e/ex1.4e \
+    --partitioning_method equal \
     --partitioning_round 3 \
     --log T
 ```
@@ -53,7 +53,7 @@ Other methods of partitioning are also available (`conservative`, `equal`, `max`
 
 ### Example 2: Multiple alignments
 
-Suppose you have a phylogenomic dataset with hundreds of gene alignmens in the directory *./data/*. Phylogenomic datasets are usually unavailable in GenBank, but are available in repositories like Dryad and Zenodo. You can preprocess all unaligned gene files in FASTA format using a single command:
+Suppose you have a phylogenomic dataset with hundreds of gene alignments in the directory *./data/*. Phylogenomic datasets are usually unavailable in GenBank, but are available in repositories like Dryad and Zenodo. You can preprocess all unaligned gene files in FASTA format using a single command:
 
 ```
 python src/prepDyn.py \
