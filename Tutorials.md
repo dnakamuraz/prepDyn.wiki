@@ -21,7 +21,7 @@ We specified `paritioning_method None`, which means that partitioning was not pe
 
 ```
 python src/prepDyn.py \
-    --input_file test_data/tutorial/ex1.2/ex1.2_input.fasta \
+    --input_file test_data/tutorial/ex1.2e/ex1.2_input.fasta \
     --output_file test_data/tutorial/ex1.2e/ex1.2e \
     --partitioning_method equal \
     --partitioning_round 1 \
@@ -32,7 +32,7 @@ This process can continue until tree costs reported by POY/PhyG remain stationar
 
 ```
 python src/prepDyn.py \
-    --input_file test_data/tutorial/ex1.2/ex1.2_input.fasta \
+    --input_file test_data/tutorial/ex1.2e/ex1.2_input.fasta \
     --output_file test_data/tutorial/ex1.3e/ex1.3e \
     --partitioning_method equal \
     --partitioning_round 2 \
@@ -42,7 +42,7 @@ After tree-alignment, if the tree cost from `partitioning_round 2` is higher tha
 
 ```
 python src/prepDyn.py \
-    --input_file test_data/tutorial/ex1.2/ex1.2_input.fasta \
+    --input_file test_data/tutorial/ex1.2e/ex1.2_input.fasta \
     --output_file test_data/tutorial/ex1.4e/ex1.4e \
     --partitioning_method equal \
     --partitioning_round 3 \
