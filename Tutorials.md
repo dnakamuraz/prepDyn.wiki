@@ -35,7 +35,7 @@ python src/prepDyn.py \
     --input_file test_data/tutorial/ex1.2/ex1.2_input.fasta \
     --output_file test_data/tutorial/ex1.3e/ex1.3e \
     --partitioning_method equal \
-    --partitioning_round 3 \
+    --partitioning_round 2 \
     --log T
 ```
 After tree-alignment, if the tree cost from `partitioning_round 2` is higher than that from `partitioning_round 1`, the analysis can stop according to the successive partitioning rule. Otherwise, the analysis can proceed with `partitioning_round 3` (and so on). Note that the successive partitioning rule is variable: the higher the number of successive rounds where tree costs do not improve, the more severe the test.
