@@ -117,6 +117,8 @@ When the input sequences in the parameter `alignment` of `addSeq.py` are not ali
 
 ### Example 4: Aligning sequences containing unusual symbols
 
+If you have previously preprocessed DNA sequences containing pound signs and question marks, but they are unaligned, it is possible to align sequences again.
+
 ```
 python src/UP2AP.py -i test_data/tutorial/ex_up2ap/input.fas \
                     -o test_data/tutorial/ex_up2ap/output.fas
