@@ -62,7 +62,7 @@ python src/prepDyn.py \
     --output_file test_data/tutorial/ex3.1/out \
     --MSA T \
     --del_inv T \
-    --orphan_method integer --orphan_threshold 10 \
+    --orphan_method adaptive --orphan_threshold 10 \
     --internal_method semi --internal_threshold 15 \
     --partitioning_method max
 ```
@@ -76,14 +76,16 @@ python src/prepDyn.py \
     --output_file test_data/tutorial/ex3.2/ \
     --MSA F \
     --del_inv T \
-    --orphan_method integer --orphan_threshold 10 \
+    --orphan_method adaptive --orphan_threshold 10 \
     --internal_method semi --internal_threshold 15 \
     --log T
 ```
 
+Given that we are handling multiple alignments and checking each of them visually to specify an orphan threshold value is unfeasible, we used the `orphan_method adaptive` to automatically detect orphan blocks (with a maximum size of orphan blocks of 10).
+
 ### Example 3: Appending new sequences to a profile alignment
 
- MAFFT is unable to align sequences if pound signs or question marks are present. This is a problem when we try to align new sequences to a prevously preprocessed alignment for dynamic homology. To avoid manual alignment by eye, addSeq.py allows aligning new sequences to profile alignments. Gaps, missing data, and pound signs are not modified for the sequences present in the profile alignment--they are only inserted in the new sequences.
+MAFFT is unable to align sequences if pound signs or question marks are present. This is a problem when we try to align new sequences to a prevously preprocessed alignment for dynamic homology. To avoid manual alignment by eye, addSeq.py allows aligning new sequences to profile alignments. Gaps, missing data, and pound signs are not modified for the sequences present in the profile alignment--they are only inserted in the new sequences.
 
 A simple example:
 
@@ -112,3 +114,23 @@ python src/addSeq.py \
 Warning: The input `new_seqs` cannot be longer than the input profile `alignment`.
 
 When the input sequences in the parameter `alignment` of `addSeq.py` are not aligned and contain pound signs to delimit partitions, MAFFT and other aligners crash. In this case, use `UP2AP.py` to convert unaligned sequences containing pound signs (UP) into aligned sequences with pound signs (AP). Finally, use the output from `UP2AP.py` as input `alignment` of `addSeq.py`.
+
+### Example 4: Aligning sequences containing unusual symbols
+
+```
+python UP2AP.py --alignment aln.fas \
+                --new_seqs 12s_sp_new.fas \
+                --output aln_updated.fas \
+                --write_names True
+```
+
+### Example 5: Preprocessing long sequences
+
+If sequences are too long, use the parameter `partitioning_max_size`, so that sequences are initially split into equal-length partitions of size X before applying the partitioning methods (balanced, conservative, equal, maximum) in each resulting chunk.
+
+```
+python src/prepDyn.py -i test_data/tutorial/ex7/ex7_16S_aligned_GB2MSA.fasta \
+                      -o test_data/tutorial/ex7/ex7_pushAdapt10.3 \
+                      -om adaptive -oa push -di False \
+                      -pm equal -pr 1 -pms 1000 -l True
+```
