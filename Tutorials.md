@@ -118,10 +118,8 @@ When the input sequences in the parameter `alignment` of `addSeq.py` are not ali
 ### Example 4: Aligning sequences containing unusual symbols
 
 ```
-python UP2AP.py --alignment aln.fas \
-                --new_seqs 12s_sp_new.fas \
-                --output aln_updated.fas \
-                --write_names True
+python src/UP2AP.py -i test_data/tutorial/ex_up2ap/input.fas \
+                    -o test_data/tutorial/ex_up2ap/output.fas
 ```
 
 ### Example 5: Preprocessing long sequences
