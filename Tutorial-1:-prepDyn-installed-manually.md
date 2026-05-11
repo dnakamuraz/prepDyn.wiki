@@ -19,7 +19,7 @@ python src/prepDyn.py \
     --log T 
 ```
 
-We specified `paritioning_method None`, which means that partitioning was not performed. As a heuristic, we recommend testing the impact of adding pound signs to the tree optimality scores using a successive partitioning strategy. For instance, if you specify `partitioning_method equal` and `partitioning_round 1`, the sequences will be partitioned into 2 fragments (one pound sign column).
+We specified `partitioning_method None`, which means that partitioning was not performed. As a heuristic, we recommend testing the impact of adding pound signs to the tree optimality scores using a successive partitioning strategy. For instance, if you specify `partitioning_method equal` and `partitioning_round 1`, the sequences will be partitioned into 2 fragments (one pound sign column).
 
 ```
 python src/prepDyn.py \
