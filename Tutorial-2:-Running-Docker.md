@@ -31,8 +31,36 @@ Suppose your local directory has the following structure:
 ```text
 project/
 ├── data/
+└── output/
+```
+
+Using `nano` or other text editor, create an example CSV file called `data.csv` containing GenBank accession numbers:
+
+```bash
+Voucher,12S,CYTB
+MZUSPField 1451,KU184037,NA
+CFBH 5915,AY843669,AY843913
+MACN 37791,AY843569,AY843791
+MNRJ 50124,KU184024,MT824112
+USNM 303032,AY549322,AY549375
+USNM 303036,AY549338,AY549391
+AF 414,AY843641,AY843878
+CFBH 5642,AY843676,AY843919
+AMNH-A 165163,AY549321,AY843826
+MHNLS 20324,MG596776,NA
+QCAZ 41826,JX155817/JX155844,NA
+SIUC-H 6924,AY843650,AY843890
+QCAZ 16704,AY563625,AY843925
+Hyloxalus sylvaticus,EU342706/DQ501988,NA
+```
+
+Now, your local directory has the following structure:
+
+```text
+project/
+├── data/
 ├── output/
-└── ex1.1_input.csv
+└── data.csv
 ```
 
 Docker containers are isolated from your local machine. To allow prepDyn to access input files and write output files locally, we mount the local directory into the container using the parameter `-v`.
@@ -77,11 +105,10 @@ The following command downloads sequences from GenBank, trims invariant columns 
 ```bash
 docker run --rm \
     -v "$(pwd)":/data \
-    -w /data \
     ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
-        --GB_input ex1.1_input.csv \
-        --output_file output/ex1.1 \
+        --GB_input data.csv \
+        --output_file data/el0 \
         --del_inv T \
         --orphan_method integer \
         --orphan_threshold 10 \
@@ -107,8 +134,8 @@ docker run --rm \
     -w /data \
     ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
-        --input_file ex1.2_input.fasta \
-        --output_file output/ex1.2e \
+        --input_file data/el0.fas \
+        --output_file output/el1 \
         --partitioning_method equal \
         --partitioning_round 1 \
         --log T
