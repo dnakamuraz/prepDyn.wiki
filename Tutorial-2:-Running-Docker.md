@@ -1,41 +1,83 @@
-This tutorial explains how to run prepDyn in Docker.
+This tutorial explains how to run prepDyn using Docker. The Docker image already includes all dependencies required to run prepDyn, including Python, MAFFT, and the necessary Python libraries.
 
-## 1. Install Docker
+# 1. Install Docker
 
-To install Docker, visit https://www.docker.com/products/docker-desktop/. After installation, open a terminal and test: 
+To install Docker, visit:
 
-``docker --version``.
+[Docker Desktop](https://www.docker.com/products/docker-desktop/?utm_source=chatgpt.com)
 
-## 2. Download the Docker image
+After installation, open a terminal and test whether Docker is working correctly:
 
-Download the latest container image:
+```bash
+docker --version
+```
 
-``docker pull ghcr.io/dnakamuraz/prepdyn:latest``
+You can also test the installation with:
 
-Suppose your local directory is:
+```bash
+docker run hello-world
+```
 
+---
+
+# 2. Download the Docker image
+
+Download the latest prepDyn container image:
+
+```bash
+docker pull ghcr.io/dnakamuraz/prepdyn:latest
+```
+
+---
+
+# 3. Prepare your local directory
+
+Suppose your local directory has the following structure:
+
+```text
 project/
-
 ├── data/
-
 ├── output/
-
 └── ex1.1_input.csv
+```
 
-Docker containers are isolated from your computer. To allow prepDyn to access local files and write results locally, we mount the local directory into the container using -v. The parameter --rm automatically removes container after execution.
+Docker containers are isolated from your local machine. To allow prepDyn to access input files and write output files locally, we mount the local directory into the container using the parameter `-v`.
 
-``docker run --rm \
+General structure:
+
+```bash
+docker run --rm \
     -v LOCAL_DIRECTORY:/data \
     ghcr.io/dnakamuraz/prepdyn:latest \
-    COMMAND``
+    COMMAND
+```
 
-## 3. Run the Docker image
+Explanation of parameters:
 
-### 3.1 Simple example
+| Parameter | Description |
+|---|---|
+| `--rm` | Automatically removes the container after execution |
+| `-v` | Mounts a local directory into the container |
+| `/data` | Directory visible inside the container |
 
-A simple case with no partitioning:
+On Linux/macOS, the current directory can be mounted using:
 
-``docker run --rm \
+```bash
+-v $(pwd):/data
+```
+
+All files written inside `/data` in the container will be saved locally in your mounted directory.
+
+---
+
+# 4. Running prepDyn
+
+## 4.1 Simple example (no partitioning)
+
+The following command downloads sequences from GenBank, trims invariant columns and orphan nucleotide blocks shorter than 10 bp at terminal positions, identifies terminal missing data as `?`, and writes all output files locally.
+
+```bash
+docker run --rm \
     -v $(pwd):/data \
     ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
@@ -45,11 +87,23 @@ A simple case with no partitioning:
         --orphan_method integer \
         --orphan_threshold 10 \
         --partitioning_method None \
-        --log T``
+        --log T
+```
 
-The same simple example preprocessed with Round 1 of equal-length partitioning.
+Output files will be written to:
 
-``docker run --rm \
+```text
+./output/
+```
+
+---
+
+## 4.2 Equal-length partitioning: round 1
+
+The following example preprocesses the alignment using one round of equal-length partitioning.
+
+```bash
+docker run --rm \
     -v $(pwd):/data \
     ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
@@ -57,11 +111,19 @@ The same simple example preprocessed with Round 1 of equal-length partitioning.
         --output_file /data/output/ex1.2e \
         --partitioning_method equal \
         --partitioning_round 1 \
-        --log T``
+        --log T
+```
 
-An so on...
+This partitions the sequences into two fragments separated by one pound-sign (`#`) column.
 
-``docker run --rm \
+---
+
+## 4.3 Equal-length partitioning: round 2
+
+Additional rounds of partitioning can be performed iteratively.
+
+```bash
+docker run --rm \
     -v $(pwd):/data \
     ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
@@ -69,4 +131,9 @@ An so on...
         --output_file /data/output/ex1.3e \
         --partitioning_method equal \
         --partitioning_round 2 \
-        --log T``
+        --log T
+```
+
+Round 2 divides the sequences into three equal-length partitions.
+
+This process can continue until tree costs obtained in POY or PhyG become stationary.
