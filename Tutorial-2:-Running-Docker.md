@@ -12,12 +12,6 @@ After installation, open a terminal and test whether Docker is working correctly
 docker --version
 ```
 
-You can also test the installation with:
-
-```bash
-docker run hello-world
-```
-
 ---
 
 # 2. Download the Docker image
