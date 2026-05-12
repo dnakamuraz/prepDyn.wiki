@@ -146,4 +146,4 @@ Additional rounds of partitioning can be performed iteratively.
 
 Round 2 divides the sequences into three equal-length partitions.
 
-This process can continue until tree costs obtained in POY or PhyG become stationary.
+This process can continue until tree costs obtained in POY or PhyG become stationary. Other partitioning methods can be tested by specifying different values in `partitioning_method`.
