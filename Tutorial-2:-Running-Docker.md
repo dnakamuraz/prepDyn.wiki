@@ -26,15 +26,7 @@ docker pull ghcr.io/dnakamuraz/prepdyn:latest
 
 # 3. Prepare your local directory
 
-Suppose your local directory has the following structure:
-
-```text
-project/
-├── data/
-└── output/
-```
-
-Using `nano` or other text editor, create an example CSV file called `data.csv` containing GenBank accession numbers:
+Using `nano` or other text editor, create an example CSV file called `data.csv`. This CSV should containing GenBank accession numbers:
 
 ```bash
 Voucher,12S,CYTB
@@ -54,25 +46,13 @@ QCAZ 16704,AY563625,AY843925
 Hyloxalus sylvaticus,EU342706/DQ501988,NA
 ```
 
-Now, your local directory has the following structure:
-
-```text
-project/
-├── data/
-├── output/
-└── data.csv
-```
-
 Docker containers are isolated from your local machine. To allow prepDyn to access input files and write output files locally, we mount the local directory into the container using the parameter `-v`.
-
-We also use the parameter `-w` to define the working directory inside the container. This allows all file paths to be written relative to the mounted directory.
 
 General structure:
 
 ```bash
 docker run --rm \
-    -v LOCAL_DIRECTORY:/data \
-    -w /data \
+    -v LOCAL_DIRECTORY:/prepdyn \
     ghcr.io/dnakamuraz/prepdyn:latest \
     COMMAND
 ```
@@ -83,16 +63,15 @@ Explanation of parameters:
 |---|---|
 | `--rm` | Automatically removes the container after execution |
 | `-v` | Mounts a local directory into the container |
-| `-w` | Sets the working directory inside the container |
 | `/data` | Directory visible inside the container |
 
 On Linux/macOS, the current directory can be mounted using:
 
 ```bash
--v "$(pwd)":/data
+-v "$(pwd)":/prepdyn
 ```
 
-All files written inside `/data` in the container will be saved locally in your mounted directory.
+All files written inside `/prepdyn` in the container will be saved locally in your mounted directory.
 
 ---
 
@@ -103,12 +82,11 @@ All files written inside `/data` in the container will be saved locally in your 
 The following command downloads sequences from GenBank, trims invariant columns and orphan nucleotide blocks shorter than 10 bp at terminal positions, identifies terminal missing data as `?`, and writes all output files locally.
 
 ```bash
-docker run --rm \
-    -v "$(pwd)":/data \
-    ghcr.io/dnakamuraz/prepdyn:latest \
+ docker run --rm \
+    -v "$(pwd)":/prepdyn ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
-        --GB_input data.csv \
-        --output_file data/el0 \
+        --GB_input /prepdyn/data.csv \
+        --output_file /prepdyn/output1/output \
         --del_inv T \
         --orphan_method integer \
         --orphan_threshold 10 \
@@ -116,32 +94,38 @@ docker run --rm \
         --log T
 ```
 
-Output files will be written to:
+The directory /prepdyn/ only exists in the container. Locally, output files will be written to:
 
 ```text
-./output/
+./output1/
 ```
 
 ---
 
 ## 4.2 Equal-length partitioning: round 1
 
-The following example preprocesses the alignment using one round of equal-length partitioning.
+The previous analysis generated unaligned sequences (`output_12S.fasta` and `output_CYTB.fasta`), aligned sequences (`output_12S_aligned_GB2MSA.fasta` and `output_CYTB_aligned_GB2MSA.fasta`), and preprocessed sequences without partitioning (`output_12S_preprocessed.fasta` and `output_CYTB_preprocessed.fasta`). We can duplicate the preprocessed files from Round 0 to be the input files for next rounds.
 
 ```bash
-docker run --rm \
-    -v "$(pwd)":/data \
-    -w /data \
-    ghcr.io/dnakamuraz/prepdyn:latest \
+cp output1/*preprocessed.fasta .
+mv output_12S_preprocessed.fasta 12S.fasta 
+mv output_CYTB_preprocessed.fasta CYTB.fasta
+```
+
+The following example re-preprocesses the preprocessed sequences without partitioning using one round of equal-length partitioning (i.e. sequences are partitioned into two equal-length fragments). As `input_file`, we can specify the current directory.
+
+```bash
+ docker run --rm \
+    -v "$(pwd)":/prepdyn ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
-        --input_file data/el0.fas \
-        --output_file output/el1 \
+        --input_file /prepdyn/ \
+        --output_file /prepdyn/output2/output \
         --partitioning_method equal \
         --partitioning_round 1 \
         --log T
 ```
 
-This partitions the sequences into two fragments separated by one pound-sign (`#`) column.
+This partitions the sequences into two fragments separated by one pound-sign (`#`) column (``).
 
 ---
 
@@ -150,13 +134,11 @@ This partitions the sequences into two fragments separated by one pound-sign (`#
 Additional rounds of partitioning can be performed iteratively.
 
 ```bash
-docker run --rm \
-    -v "$(pwd)":/data \
-    -w /data \
-    ghcr.io/dnakamuraz/prepdyn:latest \
+ docker run --rm \
+    -v "$(pwd)":/prepdyn ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
-        --input_file ex1.2_input.fasta \
-        --output_file output/ex1.3e \
+        --input_file /prepdyn/ \
+        --output_file /prepdyn/output3/output \
         --partitioning_method equal \
         --partitioning_round 2 \
         --log T
