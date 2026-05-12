@@ -4,7 +4,7 @@ This tutorial explains how to run prepDyn using Docker. The Docker image already
 
 To install Docker, visit:
 
-[Docker Desktop](https://www.docker.com/products/docker-desktop/?utm_source=chatgpt.com)
+[Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
 After installation, open a terminal and test whether Docker is working correctly:
 
@@ -37,11 +37,14 @@ project/
 
 Docker containers are isolated from your local machine. To allow prepDyn to access input files and write output files locally, we mount the local directory into the container using the parameter `-v`.
 
+We also use the parameter `-w` to define the working directory inside the container. This allows all file paths to be written relative to the mounted directory.
+
 General structure:
 
 ```bash
 docker run --rm \
     -v LOCAL_DIRECTORY:/data \
+    -w /data \
     ghcr.io/dnakamuraz/prepdyn:latest \
     COMMAND
 ```
@@ -52,12 +55,13 @@ Explanation of parameters:
 |---|---|
 | `--rm` | Automatically removes the container after execution |
 | `-v` | Mounts a local directory into the container |
+| `-w` | Sets the working directory inside the container |
 | `/data` | Directory visible inside the container |
 
 On Linux/macOS, the current directory can be mounted using:
 
 ```bash
--v $(pwd):/data
+-v "$(pwd)":/data
 ```
 
 All files written inside `/data` in the container will be saved locally in your mounted directory.
@@ -72,11 +76,12 @@ The following command downloads sequences from GenBank, trims invariant columns 
 
 ```bash
 docker run --rm \
-    -v $(pwd):/data \
+    -v "$(pwd)":/data \
+    -w /data \
     ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
-        --GB_input /data/ex1.1_input.csv \
-        --output_file /data/output/ex1.1 \
+        --GB_input ex1.1_input.csv \
+        --output_file output/ex1.1 \
         --del_inv T \
         --orphan_method integer \
         --orphan_threshold 10 \
@@ -98,11 +103,12 @@ The following example preprocesses the alignment using one round of equal-length
 
 ```bash
 docker run --rm \
-    -v $(pwd):/data \
+    -v "$(pwd)":/data \
+    -w /data \
     ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
-        --input_file /data/ex1.2_input.fasta \
-        --output_file /data/output/ex1.2e \
+        --input_file ex1.2_input.fasta \
+        --output_file output/ex1.2e \
         --partitioning_method equal \
         --partitioning_round 1 \
         --log T
@@ -118,11 +124,12 @@ Additional rounds of partitioning can be performed iteratively.
 
 ```bash
 docker run --rm \
-    -v $(pwd):/data \
+    -v "$(pwd)":/data \
+    -w /data \
     ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
-        --input_file /data/ex1.2_input.fasta \
-        --output_file /data/output/ex1.3e \
+        --input_file ex1.2_input.fasta \
+        --output_file output/ex1.3e \
         --partitioning_method equal \
         --partitioning_round 2 \
         --log T
