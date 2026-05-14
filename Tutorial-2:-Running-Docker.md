@@ -113,8 +113,8 @@ The previous analysis generated unaligned sequences (`output_12S.fasta` and `out
 cp output1/*preprocessed.fasta .
 
 # Rename
-mv output_12S_preprocessed.fasta 12S.fasta 
-mv output_CYTB_preprocessed.fasta CYTB.fasta
+mv output*12S_preprocessed.fasta 12S.fasta 
+mv output*CYTB_preprocessed.fasta CYTB.fasta
 ```
 
 The following example re-preprocesses the preprocessed sequences without partitioning using one round of equal-length partitioning (i.e. sequences are partitioned into two equal-length fragments). As `input_file`, we can specify the current directory.
