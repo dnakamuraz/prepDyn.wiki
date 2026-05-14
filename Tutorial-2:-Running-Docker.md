@@ -2,9 +2,7 @@ This tutorial explains how to run prepDyn using Docker. The Docker image already
 
 # 1. Install Docker
 
-To install Docker, visit [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-
-After installation, open a terminal and test whether Docker is working correctly:
+To install Docker, visit [Docker Desktop](https://www.docker.com/products/docker-desktop/). After installation, open a terminal and test whether Docker is working correctly:
 
 ```bash
 docker --version
