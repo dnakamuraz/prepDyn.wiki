@@ -104,7 +104,7 @@ The directory /prepdyn/ only exists in the container. Locally, output files will
 
 ---
 
-## 4.2 Equal-length partitioning: round 1
+## 4.2 Equal-length partitioning: Round 1
 
 The previous analysis generated unaligned sequences (`output_12S.fasta` and `output_CYTB.fasta`), aligned sequences (`output_12S_aligned_GB2MSA.fasta` and `output_CYTB_aligned_GB2MSA.fasta`), and preprocessed sequences without partitioning (`output_12S_preprocessed.fasta` and `output_CYTB_preprocessed.fasta`). To avoiding downloading data again from GenBank, we can duplicate the preprocessed files from Round 0 to be the input files for next rounds.
 
@@ -134,7 +134,7 @@ This partitions the sequences into two fragments separated by one pound-sign (`#
 
 ---
 
-## 4.3 Equal-length partitioning: round 2
+## 4.3 Equal-length partitioning: Round 2
 
 Additional rounds of partitioning can be performed iteratively.
 
