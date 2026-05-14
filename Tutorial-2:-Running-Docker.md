@@ -22,6 +22,12 @@ Download the latest prepDyn container image:
 docker pull ghcr.io/dnakamuraz/prepdyn:latest
 ```
 
+Check the list of images available:
+
+```bash
+docker images
+```
+
 ---
 
 # 3. Prepare your local directory
