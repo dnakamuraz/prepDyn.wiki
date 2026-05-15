@@ -79,7 +79,31 @@ All files written inside `/prepdyn` in the container will be saved locally in yo
 
 # 4. Running prepDyn
 
-## 4.1 Simple example (no partitioning)
+## 4.1 Quick preprocessing
+
+Given that the number of partitions is heuristically found via successive partitioning and the position of pound sign columns (partition delimiters) is heuristically defined via four methods (balanced, conservative, equal-length, and maximum), the user can run a set of multiple preprocessing strategies in a single command.
+
+```bash
+ docker run --rm \
+    -v "$(pwd)":/prepdyn ghcr.io/dnakamuraz/prepdyn:latest \
+    python src/prepDyn.py \
+        --CSV_input /prepdyn/data.csv \
+        --output_file /prepdyn/output \
+        --del_inv T \
+        --orphan_method integer \
+        --orphan_threshold 10 \
+        --partitioning_method all \
+        --partitioning_round 0-3
+        --log T
+```
+
+In this example, all partitioning methods are performed with rounds zero to three.
+
+## 4.2 Step-by-step preprocessing
+
+It is possible to specify each partitioning method and round in different commands.
+
+### 4.2.1 Simple example (no partitioning)
 
 The following command downloads sequences from GenBank, trims invariant columns and orphan nucleotide blocks shorter than 10 bp at terminal positions, identifies terminal missing data as `?`, and writes all output files locally.
 
@@ -104,7 +128,7 @@ The directory /prepdyn/ only exists in the container. Locally, output files will
 
 ---
 
-## 4.2 Equal-length partitioning: Round 1
+### 4.2.2 Equal-length partitioning: Round 1
 
 The previous analysis generated unaligned sequences (`output_12S.fasta` and `output_CYTB.fasta`), aligned sequences (`output_12S_aligned_GB2MSA.fasta` and `output_CYTB_aligned_GB2MSA.fasta`), and preprocessed sequences without partitioning (`output_12S_preprocessed.fasta` and `output_CYTB_preprocessed.fasta`). To avoiding downloading data again from GenBank, we can duplicate the preprocessed files from Round 0 to be the input files for next rounds.
 
@@ -134,7 +158,7 @@ This partitions the sequences into two fragments separated by one pound-sign (`#
 
 ---
 
-## 4.3 Equal-length partitioning: Round 2
+### 4.2.3 Equal-length partitioning: Round 2
 
 Additional rounds of partitioning can be performed iteratively.
 
