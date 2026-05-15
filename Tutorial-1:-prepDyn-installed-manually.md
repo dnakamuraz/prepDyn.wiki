@@ -149,3 +149,35 @@ python src/prepDyn.py -i test_data/tutorial/ex7/ex7_16S_aligned_GB2MSA.fasta \
                       -om adaptive -oa push -di False \
                       -pm equal -pr 1 -pms 1000 -l True
 ```
+
+### Example 5: Preprocessing local and GenBank sequences (mixed CSV)
+
+If the user possesses local sequences (e.g. newly sequenced FASTA files) that should be incorporated to GenBank sequences, a mixed CSV should be created. For instance, suppose you are in the directory `mixed_csv` containing a directory called `local` (with FASTA sequences inside). The following CSV file called data.csv contains GenBank accession numbers and two terminals containing local sequences (in `local` directory).
+
+```
+Voucher,             12S,              CYTB
+MZUSPField_1451,     KU184037,         NA
+CFBH_5915,           AY843669,         AY843913
+MACN_37791,          AY843569,         AY843791
+MNRJ_50124,          KU184024,         MT824112
+USNM_303032,         AY549322,         AY549375
+USNM_303036,         AY549338,         AY549391
+AF_414,              AY843641,         AY843878
+CFBH_5642,           AY843676,         AY843919
+AMNH-A_165163,       AY549321,         AY843826
+MHNLS_20324,         MG596776,         NA
+QCAZ_41826,          JX155817|JX155844,NA
+SIUC-H_6924,         AY843650,         AY843890
+QCAZ_16704,          AY563625,         AY843925
+CFBHT22200, local/Hylodes_dactylocinus_CFBHT22200_12S.fas,NA
+Hyloxalus_sylvaticus_local,local/Hyloxalus_sylvaticus_KU219756_H1a.fas|local/Hyloxalus_sylvaticus_KU219756_H1b.fas,NA
+```
+
+The local sequences refer to the terminals CFBHT22200 and Hyloxalus_sylvaticus_local. Specifically, Hyloxalus_sylvaticus_local presents two amplicons (two sequences from the same gene and specimen), which will be parsed by prepDyn.
+
+```
+python src/prepDyn.py -csv test_data/tutorial/mixed_csv/data.csv \
+                      -o output \
+                      -om integer -ot 10 \
+                      -l T
+```
