@@ -2,7 +2,7 @@ Do not move the scripts from the directory *src*, otherwise the modular structur
 
 ### Example 1: Simple example
 
-The basic use of `prepDyn.py` is running all four steps using a single command. Given an input CSV, whose first column is called *Terminals* and the other columns are the names of genes (each cell containing the correspondent GenBank accession number), the following command will download sequences, trim invariants and orphan nucleotides <10 bp in terminal positions, and identify missing data as *?* (all differences in sequence length in terminal positions are missing data). In the CSV file, if more than one GenBank accession number is specified in the same cell refering to non-overlapping fragments of the same gene (e.g. JX155817/JX155844), the space between them is automatically identified as internal missing data (?).
+The basic use of `prepDyn.py` is running all four steps using a single command. Given an input CSV, whose first column is called *Terminals* and the other columns are the names of genes (each cell containing the correspondent GenBank accession number), the following command will download sequences, trim invariants and orphan nucleotides <10 bp in terminal positions, and identify missing data as *?* (all differences in sequence length in terminal positions are missing data). In the CSV file, if more than one GenBank accession number is specified in the same cell refering to non-overlapping fragments of the same gene (e.g. JX155817|JX155844), the space between them is automatically identified as internal missing data (?).
 
 ```
 Voucher,        12S,              CYTB
@@ -16,7 +16,7 @@ AF 414,         AY843641,         AY843878
 CFBH 5642,      AY843676,         AY843919
 AMNH-A 165163,  AY549321,         AY843826
 MHNLS 20324,    MG596776,         NA
-QCAZ 41826,     JX155817/JX155844,NA
+QCAZ 41826,     JX155817|JX155844,NA
 SIUC-H 6924,    AY843650,         AY843890
 QCAZ 16704,     AY563625,         AY843925
 ```
@@ -28,43 +28,11 @@ python src/prepDyn.py \
     --del_inv T \
     --orphan_method integer \
     --orphan_threshold 10 \
-    --partitioning_method None \
+    --partitioning_method all --partitioning_round 0-3 \
     --log T 
 ```
 
-We specified `partitioning_method None`, which means that partitioning was not performed. As a heuristic, we recommend testing the impact of adding pound signs to the tree optimality scores using a successive partitioning strategy. For instance, if you specify `partitioning_method equal` and `partitioning_round 1`, the sequences will be partitioned into 2 fragments (one pound sign column).
-
-```
-python src/prepDyn.py \
-    --input_file test_data/tutorial/ex1.2e/ex1.2_input.fasta \
-    --output_file test_data/tutorial/ex1.2e/ex1.2e \
-    --partitioning_method equal \
-    --partitioning_round 1 \
-    --log T
-```
-
-This process can continue until tree costs reported by POY/PhyG remain stationary or worse. For instance, `partitioning_round 2` divides sequences into three equal-length partitions.
-
-```
-python src/prepDyn.py \
-    --input_file test_data/tutorial/ex1.2e/ex1.2_input.fasta \
-    --output_file test_data/tutorial/ex1.3e/ex1.3e \
-    --partitioning_method equal \
-    --partitioning_round 2 \
-    --log T
-```
-After tree-alignment, if the tree cost from `partitioning_round 2` is higher than that from `partitioning_round 1`, the analysis can stop according to the successive partitioning rule. Otherwise, the analysis can proceed with `partitioning_round 3` (and so on). Note that the successive partitioning rule is variable: the higher the number of successive rounds where tree costs do not improve, the more severe the test.
-
-```
-python src/prepDyn.py \
-    --input_file test_data/tutorial/ex1.2e/ex1.2_input.fasta \
-    --output_file test_data/tutorial/ex1.4e/ex1.4e \
-    --partitioning_method equal \
-    --partitioning_round 3 \
-    --log T
-```
-
-Other methods of partitioning are also available (`conservative`, `equal`, `max`) and the user should explore whether they can reduce tree costs. Given the same parameters used for data collection, trimming, and identification of missing data, the different partitioning methods are comparable via tree costs.
+We specified `partitioning_method all`, which performs all partitioning methods (balanced, conservative, equal-length, and maximum). In addition, we specified `partitioning_round 0-3`, which partitions using rounds 0, 1, 2, and 3 for all methods specified in `-pm`. Given the same parameters used for data collection, trimming, and identification of missing data, the different partitioning methods are comparable via tree costs.
 
 ### Example 2: Multiple alignments
 
