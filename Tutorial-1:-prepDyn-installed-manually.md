@@ -150,7 +150,7 @@ python src/prepDyn.py -i test_data/tutorial/ex7/ex7_16S_aligned_GB2MSA.fasta \
                       -pm equal -pr 1 -pms 1000 -l True
 ```
 
-### Example 5: Preprocessing local and GenBank sequences (mixed CSV)
+### Example 6: Preprocessing local and GenBank sequences (mixed CSV)
 
 If the user possesses local sequences (e.g. newly sequenced FASTA files) that should be incorporated to GenBank sequences, a mixed CSV should be created. For instance, suppose you are in the directory `mixed_csv` containing a directory called `local` (with FASTA sequences inside). The following CSV file called data.csv contains GenBank accession numbers and two terminals containing local sequences (in `local` directory).
 
