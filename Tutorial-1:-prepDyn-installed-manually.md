@@ -23,7 +23,7 @@ QCAZ 16704,     AY563625,         AY843925
 
 ```bash
 python src/prepDyn.py \
-    --GB_input test_data/tutorial/ex1.1/ex1.1_input.csv \
+    --CSV_input test_data/tutorial/ex1.1/ex1.1_input.csv \
     --output_file test_data/tutorial/ex1.1/ex1.1 \
     --del_inv T \
     --orphan_method integer \
