@@ -130,7 +130,7 @@ Warning: The input `new_seqs` cannot be longer than the input profile `alignment
 
 When the input sequences in the parameter `alignment` of `addSeq.py` are not aligned and contain pound signs to delimit partitions, MAFFT and other aligners crash. In this case, use `UP2AP.py` to convert unaligned sequences containing pound signs (UP) into aligned sequences with pound signs (AP). Finally, use the output from `UP2AP.py` as input `alignment` of `addSeq.py`.
 
-### Example 4: Aligning sequences containing unusual symbols
+### Example 4: Aligning sequences containing non-IUPAC symbols
 
 If you have previously preprocessed DNA sequences containing pound signs and question marks, but they are unaligned, it is possible to align sequences again.
 
