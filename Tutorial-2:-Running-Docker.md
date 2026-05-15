@@ -87,7 +87,7 @@ The following command downloads sequences from GenBank, trims invariant columns 
  docker run --rm \
     -v "$(pwd)":/prepdyn ghcr.io/dnakamuraz/prepdyn:latest \
     python src/prepDyn.py \
-        --GB_input /prepdyn/data.csv \
+        --CSV_input /prepdyn/data.csv \
         --output_file /prepdyn/output1/output \
         --del_inv T \
         --orphan_method integer \
