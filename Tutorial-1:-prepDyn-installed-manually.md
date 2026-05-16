@@ -36,7 +36,7 @@ We specified `partitioning_method all`, which performs all partitioning methods 
 
 ### Example 2: Multiple alignments
 
-Suppose you have a phylogenomic dataset with hundreds of gene alignments in the directory *./data/*. Phylogenomic datasets are usually unavailable in GenBank, but are available in repositories like Dryad and Zenodo. You can preprocess all unaligned gene files in FASTA format using a single command:
+Suppose you have a phylogenomic dataset with hundreds of gene alignments in the directory *./test_data/tutorial/ex3.1/*. Phylogenomic datasets are usually unavailable in GenBank, but are available in repositories like Dryad and Zenodo. You can preprocess all unaligned gene files in FASTA format using a single command:
 
 ```
 python src/prepDyn.py \
