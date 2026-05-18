@@ -1,4 +1,4 @@
-Do not move the scripts from the directory *src*, otherwise the modular structure will break.
+Tutorials if you installed **prepDyn** manually. Do not move the scripts from the directory *src*, otherwise the modular structure will break.
 
 ### Example 1: Simple example
 
