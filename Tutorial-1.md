@@ -1,4 +1,4 @@
-Tutorials if you installed `prepDyn` manually. Do not move the scripts from the directory *src*, otherwise the modular structure will break. If you installed `prepDyn` using Conda, just replace `python src/prepDyn.py` with `prepDyn` (the same for `addSeq`, `GB2MSA`, and `UP2AP`). See a tutorial for Docker [here](https://github.com/dnakamuraz/prepDyn/wiki/Tutorial-2:-Running-Docker)
+Tutorials if you installed `prepDyn` manually. Do not move the scripts from the directory *src*, otherwise the modular structure will break. If you installed `prepDyn` using Conda, type `prepDyn` instead of `python src/prepDyn.py` in the tutorial below (the same for `addSeq`, `GB2MSA`, and `UP2AP`). See a tutorial for Docker [here](https://github.com/dnakamuraz/prepDyn/wiki/Tutorial-2:-Running-Docker)
 
 ### Example 1: Simple example
 
