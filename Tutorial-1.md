@@ -1,4 +1,4 @@
-Tutorials if you installed **prepDyn** manually. Do not move the scripts from the directory *src*, otherwise the modular structure will break.
+Tutorials if you installed **prepDyn** manually. Do not move the scripts from the directory *src*, otherwise the modular structure will break. If you installed **prepDyn** using Conda, just replace `python src/prepDyn.py` with `prepDyn` (the same for `addSeq`, `GB2MSA`, and `UP2AP`). See a tutorial for Docker [here](https://github.com/dnakamuraz/prepDyn/wiki/Tutorial-2:-Running-Docker)
 
 ### Example 1: Simple example
 
@@ -67,7 +67,7 @@ python src/prepDyn.py \
     -l T
 ```
 
-Note that the parameters have a full and short name (see https://github.com/dnakamuraz/prepDyn/blob/main/tables/parameters.md).
+Note that the parameters have a full and short name ([see list](https://github.com/dnakamuraz/prepDyn/blob/main/tables/parameters.md)).
 
 ### Example 3: Appending new sequences to a profile alignment
 
@@ -77,9 +77,9 @@ A simple example:
 
 ```
 python src/addSeq.py \
-    --alignment test_data/tutorial/ex4.1/ex4.1_aln.fas \
-    --new_seqs test_data/tutorial/ex4.1/ex4.1_new_seqs.fas \
-    --output test_data/tutorial/ex4.1/ex4.1_out.fas \
+    --alignment test_data/tutorial/ex3.1/ex3.1_aln.fas \
+    --new_seqs test_data/tutorial/ex3.1/ex3.1_new_seqs.fas \
+    --output test_data/tutorial/ex3.1/ex3.1_out.fas \
     --log True
 ```
 
@@ -87,9 +87,9 @@ A more complex example, where new sequences were preprocessed using trimming of 
 
 ```
 python src/addSeq.py \
-    --alignment test_data/tutorial/ex4.2/ex4.2_aln.fas \
-    --new_seqs test_data/tutorial/ex4.2/ex4.2_new_seqs.fas \
-    --output test_data/tutorial/ex4.2/ex4.2_out.fas \
+    --alignment test_data/tutorial/ex3.2/ex3.2_aln.fas \
+    --new_seqs test_data/tutorial/ex3.2/ex3.2_new_seqs.fas \
+    --output test_data/tutorial/ex3.2/ex3.2_out.fas \
     --orphan_threshold 45 \
     --gaps2question 20 \
     --n2question Thoropa_miliaris_CFBH10125 \
