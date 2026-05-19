@@ -52,21 +52,22 @@ python src/prepDyn.py \
     --partitioning_method max
 ```
 
-If the input files are already aligned, change the boolean parameter MSA to False to accelerate preprocessing:
+The command above parsed local sequences specified in `input_file`, aligned them using MAFFT (`MSA T` and `aligner mafft`), trimmed flanking invariants (`del_inv T`), trimmed orphan blocks of size <10 (`orphan_threshold 10`) using the `orphan_method adaptive_2`, treated blocks of internal gaps of size >15 as missing data (`internal_method semi` and `internal_threshold 15`), and inserted pound signs around all blocks of missing data (`partitioning_method max`).
+
+If the input files are already aligned, we can change the boolean parameter MSA to False to accelerate preprocessing:
 
 ```
 python src/prepDyn.py \
-    --input_file test_data/tutorial/ex3.2/ \
-    --input_format fasta \
-    --output_file test_data/tutorial/ex3.2/ \
-    --MSA F \
-    --del_inv T \
-    --orphan_method adaptive_2 --orphan_threshold 10 \
-    --internal_method semi --internal_threshold 15 \
-    --log T
+    -i test_data/tutorial/ex2/ \
+    -o test_data/tutorial/ex2/ex2 \
+    -msa F \
+    -di T \
+    -om adaptive_2 -ot 10 \
+    -g2q semi -g2q_t 15 \
+    -l T
 ```
 
-Given that we are handling multiple alignments and checking each of them visually to specify an orphan threshold value is unfeasible, we used the `orphan_method adaptive_2` to automatically detect orphan blocks (with a maximum size of orphan blocks of 10).
+Note that the parameters have a full and short name (see https://github.com/dnakamuraz/prepDyn/blob/main/tables/parameters.md).
 
 ### Example 3: Appending new sequences to a profile alignment
 
