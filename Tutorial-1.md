@@ -45,7 +45,7 @@ python src/prepDyn.py \
     --output_file test_data/tutorial/ex3.1/out \
     --MSA T \
     --del_inv T \
-    --orphan_method adaptive --orphan_threshold 10 \
+    --orphan_method adaptive_2 --orphan_threshold 10 \
     --internal_method semi --internal_threshold 15 \
     --partitioning_method max
 ```
@@ -59,12 +59,12 @@ python src/prepDyn.py \
     --output_file test_data/tutorial/ex3.2/ \
     --MSA F \
     --del_inv T \
-    --orphan_method adaptive --orphan_threshold 10 \
+    --orphan_method adaptive_2 --orphan_threshold 10 \
     --internal_method semi --internal_threshold 15 \
     --log T
 ```
 
-Given that we are handling multiple alignments and checking each of them visually to specify an orphan threshold value is unfeasible, we used the `orphan_method adaptive` to automatically detect orphan blocks (with a maximum size of orphan blocks of 10).
+Given that we are handling multiple alignments and checking each of them visually to specify an orphan threshold value is unfeasible, we used the `orphan_method adaptive_2` to automatically detect orphan blocks (with a maximum size of orphan blocks of 10).
 
 ### Example 3: Appending new sequences to a profile alignment
 
