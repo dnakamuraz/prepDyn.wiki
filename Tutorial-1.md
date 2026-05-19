@@ -23,8 +23,8 @@ QCAZ 16704,     AY563625,         AY843925
 
 ```bash
 python src/prepDyn.py \
-    --CSV_input test_data/tutorial/ex1.1/ex1.1_input.csv \
-    --output_file test_data/tutorial/ex1.1/ex1.1 \
+    --CSV_input test_data/tutorial/ex1/ex1_input.csv \
+    --output_file test_data/tutorial/ex1/ex1 \
     --del_inv T \
     --orphan_method integer \
     --orphan_threshold 10 \
@@ -32,17 +32,19 @@ python src/prepDyn.py \
     --log T 
 ```
 
-We specified `partitioning_method all`, which performs all partitioning methods (balanced, conservative, equal-length, and maximum). In addition, we specified `partitioning_round 0-3`, which partitions using rounds 0, 1, 2, and 3 for all methods specified in `-pm`. Given the same parameters used for data collection, trimming, and identification of missing data, the different partitioning methods are comparable via tree costs.
+First, we downloaded sequences from GenBank based on accession numbers specified in the `CSV_input`. We also trimmed flanking invariants (`del_inv T`) and defined orphan nucleotides as flanking contiguous strings (= block) of nucleotides o size <10 separated by the adjacent block of nucleotides by a block of gaps of size >10 (`orphan_method integer` and `orphan_threshold 10`). Finally, we specified `partitioning_method all`, which performs all partitioning methods (balanced, conservative, equal-length, and maximum), and `partitioning_round 0-3`, which partitions using rounds 0, 1, 2, and 3 for all methods specified in `-pm`. Given the same parameters used for data collection, trimming, and identification of missing data, the different partitioning methods are comparable via tree costs.
 
 ### Example 2: Multiple alignments
 
-Suppose you have a phylogenomic dataset with hundreds of gene alignments in the directory *./test_data/tutorial/ex3.1/*. Phylogenomic datasets are usually unavailable in GenBank, but are available in repositories like Dryad and Zenodo. You can preprocess all unaligned gene files in FASTA format using a single command:
+Suppose you have a phylogenomic dataset with hundreds of gene alignments in the directory *test_data/tutorial/ex2/*. Phylogenomic datasets are usually unavailable in GenBank, but are available in repositories like Dryad and Zenodo, so you can download them and parse them as local files in prepDyn. 
+
+Preprocess all unaligned FASTA files inside a directory using a single command:
 
 ```
 python src/prepDyn.py \
-    --input_file test_data/tutorial/ex3.1/ \
-    --input_format fasta \
-    --output_file test_data/tutorial/ex3.1/out \
+    --input_file test_data/tutorial/ex2/ \
+    --output_file test_data/tutorial/ex2/ex2 \
+    --aligner mafft \
     --MSA T \
     --del_inv T \
     --orphan_method adaptive_2 --orphan_threshold 10 \
