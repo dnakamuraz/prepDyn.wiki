@@ -1,4 +1,4 @@
-Tutorials if you installed **prepDyn** manually. Do not move the scripts from the directory *src*, otherwise the modular structure will break. If you installed **prepDyn** using Conda, just replace `python src/prepDyn.py` with `prepDyn` (the same for `addSeq`, `GB2MSA`, and `UP2AP`). See a tutorial for Docker [here](https://github.com/dnakamuraz/prepDyn/wiki/Tutorial-2:-Running-Docker)
+Tutorials if you installed `prepDyn` manually. Do not move the scripts from the directory *src*, otherwise the modular structure will break. If you installed `prepDyn` using Conda, just replace `python src/prepDyn.py` with `prepDyn` (the same for `addSeq`, `GB2MSA`, and `UP2AP`). See a tutorial for Docker [here](https://github.com/dnakamuraz/prepDyn/wiki/Tutorial-2:-Running-Docker)
 
 ### Example 1: Simple example
 
@@ -36,7 +36,7 @@ First, we downloaded sequences from GenBank based on accession numbers specified
 
 ### Example 2: Multiple alignments
 
-Suppose you have a phylogenomic dataset with hundreds of gene alignments in the directory *test_data/tutorial/ex2/*. Phylogenomic datasets are usually unavailable in GenBank, but are available in repositories like Dryad and Zenodo, so you can download them and parse them as local files in prepDyn. 
+Suppose you have a phylogenomic dataset with hundreds of gene alignments in the directory *test_data/tutorial/ex2/*. Phylogenomic datasets are usually unavailable in GenBank, but are available in repositories like Dryad and Zenodo, so you can download them and parse them as local files in `prepDyn`. 
 
 Preprocess all unaligned FASTA files inside a directory using a single command:
 
@@ -110,14 +110,16 @@ python src/UP2AP.py -i test_data/tutorial/ex_up2ap/input.fas \
 
 ### Example 5: Preprocessing long sequences
 
-If sequences are too long, use the parameter `partitioning_max_size`, so that sequences are initially split into equal-length partitions of size X before applying the partitioning methods (balanced, conservative, equal, maximum) in each resulting chunk.
+If sequences are too long, use the parameter `partitioning_max_size` to split sequences into equal-length partitions of size X before applying the downstream partitioning methods (balanced, conservative, equal, maximum) in each resulting chunk.
 
 ```
-python src/prepDyn.py -i test_data/tutorial/ex7/ex7_16S_aligned_GB2MSA.fasta \
-                      -o test_data/tutorial/ex7/ex7_pushAdapt10.3 \
-                      -om adaptive -oa push -di False \
+python src/prepDyn.py -csv test_data/tutorial/ex_pms/input.csv \
+                      -o test_data/tutorial/ex_pms/ex7_pushAdapt10.3 \
+                      -om adaptive_1 -oa push \
                       -pm equal -pr 1 -pms 1000 -l True
 ```
+
+The command downloaded the sequences from GenBank specified in the CSV file, realigned blocks of orphan nucleotides (`oa push`) using the method (`om adaptive`), partitioned sequences into initial equal-length partitions of 1,000 bp (`pms 1000`), followed by 1 round of equal-length partitioning (`pm equal` an `pr 1`).
 
 ### Example 6: Preprocessing local and GenBank sequences (mixed CSV)
 
